@@ -54,6 +54,56 @@ outside function (package level variables)
 var i int
 ```
 
+when we have hardcoded values , consider having constant with meaningful name.
+
+in go, we only have for loop.
+
+use cases of defer statement:
+- closing a file/ database connection- can lead to memory leaks
+the defer statement always executes when function returns (even if failed or successful)
+
+datatypes:
+
+basic: int, uint, float32,float64, bool etc.
+
+reference: pointer, slices, function, channel, map
+
+aggregate: array, struct
+
+the json payload from frontend has to be parse into go struct and then you can do downstream processing in your backend.
+(serialization/deserialziation -> marshall/unmarshal)
+
+go is statically typed and size=type so arrays cant be resize in go.
+so we uses slices instead of array in real life system.
+slice internally uses backing array, its properties: length, capacity, pointer
+slice does not have the data for itself it points to array.
+
+zero value of reference types are nil.
+make is used to intialize reference types.
+```go
+// arguments of make function
+// by default capacity = len if not stated explicity
+make(type:, len:, capacity:)
+```
+slices are dynamic in nature hence preferred
+append is a variadic function where we can pass any no of elements in arguments
+1) Append one element
+2) variadic element
+s=[] l=0 c=0
+append(s,1) -> new backing arr of l=c=1 created and returned
+l=1 c=1
+append(s,2) -> new backing arr of l=c=2 created and returned
+append(s,3) -> new backing arr of l=3 c=4 created and returned
+
+there is overhead of checking capacity, recalculation and reallocation of memory location so 
+if you know the in advance the size use make function.
+```go
+s:=make([]int,0,5)
+```
+
+
+
+
 following the video: https://youtu.be/tgGNwG_UxFo?si=JkJPsyaxkToXdkFG
 
 credits: https://www.youtube.com/@sriniously
