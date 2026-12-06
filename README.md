@@ -100,9 +100,23 @@ if you know the in advance the size use make function.
 ```go
 s:=make([]int,0,5)
 ```
+Maps are used for efficient lookup.
+```go
+//syntax1
+m:=make(map[string]int)
+//syntax2:
+m:=map[string]int{}
 
+m["key1"]=10
+v, ok := m["key2"]
+fmt.Println("value: ", v, "Present??", ok)
+```
+diff between map and struct:
+1) we cannot loop over struct like we do in map using range based loop
+2) struct has fixed memory location whereas map uses internal alorithm like hashes and bucket to find memory location.
+3)  use of stuct: store data, use of map: lookup
 
-
+functions are first class citizens in go. you can assign function to variable and use it.
 
 following the video: https://youtu.be/tgGNwG_UxFo?si=JkJPsyaxkToXdkFG
 

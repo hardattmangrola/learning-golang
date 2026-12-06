@@ -24,6 +24,14 @@ func PrintSlice(s string, x []int) {
 	fmt.Printf("%s len=%d cap=%d %v\n",
 		s, len(x), cap(x), x)
 }
+
+var pow = []int{1, 2, 4, 8, 16, 32, 64, 128}
+
+var m map[string]Vertex
+
+func compute(fn func(float64, float64) float64) float64 {
+	return fn(3, 4)
+}
 func main() {
 	// a, b := 2, 1
 	// fmt.Println(a, b)
@@ -121,9 +129,48 @@ func main() {
 	// 	fmt.Printf("%s\n", strings.Join(board[i], " "))
 	// }
 
-	s := []int{1, 2, 3}
-	s = append(s, 4)
-	fmt.Println(s)
-	s = append(s, 5, 6)
-	fmt.Println(s)
+	// adding element to slice
+	// s := []int{1, 2, 3}
+	// s = append(s, 4)
+	// fmt.Println(s)
+	// s = append(s, 5, 6)
+	// fmt.Println(s)
+
+	// v is copy of value (not the value itself)
+	// for i, v := range pow {
+	// 	fmt.Printf("2**%d= %d\n", i, v)
+	// }
+
+	// m = make(map[string]Vertex)
+	// m["Bells Labs"] = Vertex{1, 3}
+	// var m = map[string]Vertex{
+	// 	"Pair1": Vertex{1, 2},
+	// 	"Pair2": Vertex{2, 2},
+	// }
+	// fmt.Println(m["Bells Labs"])
+	// fmt.Println(m["Pair2"])
+
+	// m := make(map[string]int)
+	// m["Answer"] = 42
+	// fmt.Println("value: ", m["Answer"])
+	// m["Answer"] = 48
+	// fmt.Println("value: ", m["Answer"])
+	// delete(m, "Answer")
+	// fmt.Println("value: ", m["Answer"])
+	// m["one"] = 1
+	// m["two"] = 2
+	// for key, value := range m {
+	// 	fmt.Println(key, ":", value)
+	// }
+
+	// composition
+	// hypot := func(x, y float64) float64 {
+	// 	return math.Sqrt(x*x + y*y)
+	// }
+	// fmt.Println(hypot(5, 12))
+	// fmt.Println(compute(hypot))
+	// fmt.Println(compute(math.Pow))
+
+	//closure
+
 }
