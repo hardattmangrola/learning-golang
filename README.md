@@ -118,6 +118,21 @@ diff between map and struct:
 
 functions are first class citizens in go. you can assign function to variable and use it.
 
+methods can be used to define behaviour of the type.
+
+pointer receiver: mutating, if we know large struct 
+otherwise go with  value receiver
+
+
+In go, an interface is a type that defines a set of method signatures, and 
+any type that implements those methods implicitly satisfies the interface — no implements keyword is required. 
+Interfaces enable polymorphism and flexible design by allowing different concrete types 
+to be used interchangeably as long as they provide the required methods.
+
+interfaces has two things:
+1) dynamic type 
+2) dynamic value
+
 following the video: https://youtu.be/tgGNwG_UxFo?si=JkJPsyaxkToXdkFG
 
 credits: https://www.youtube.com/@sriniously
