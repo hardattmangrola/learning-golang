@@ -115,6 +115,51 @@ func run() error {
 		"it didn't work",
 	}
 }
+
+// Index return the index of x in s or -1 if not found.
+// Generic Function
+func Index[T comparable](s []T, x T) int {
+	for i, v := range s {
+		if v == x {
+			return i
+		}
+	}
+	return -1
+}
+func say(s string) {
+	for i := 0; i < 5; i++ {
+		time.Sleep(100 * time.Millisecond)
+		fmt.Println(s)
+	}
+}
+func sum(s []int, c chan int) {
+	sum := 0
+	for _, v := range s {
+		sum += v
+	}
+	c <- sum // send sum to c
+}
+
+//	func fibonacci(n int, c chan int) {
+//		x, y := 0, 1
+//		for i := 0; i < n; i++ {
+//			c <- x
+//			x, y = y, x+y
+//		}
+//		close(c)
+//	}
+func fibonacci(c, quit chan int) {
+	x, y := 0, 1
+	for {
+		select {
+		case c <- x:
+			x, y = y, x+y
+		case <-quit:
+			fmt.Println("quit")
+			return
+		}
+	}
+}
 func main() {
 	// a, b := 2, 1
 	// fmt.Println(a, b)
@@ -296,7 +341,45 @@ func main() {
 	// z := Person{"Zaphod Beeblebrox", 9001}
 	// fmt.Println(a, z)
 
-	if err := run(); err != nil {
-		fmt.Println(err)
-	}
+	// if err := run(); err != nil {
+	// 	fmt.Println(err)
+	// }
+
+	//Using Index for a slice of ints
+	// si := []int{10, 20, 15, -10}
+	// fmt.Println(Index(si, 15))
+
+	// //Using Index for a slice of string
+	// ss := []string{"foo", "bar", "baz"}
+	// fmt.Println(Index(ss, "hello"))
+
+	//Concurrency
+	// go say("world") // spawns a new goroutine
+	// say("hello")    // main goroutine
+
+	// s := []int{7, 2, 8, -9, 4, 0}
+
+	// c := make(chan int)
+	// go sum(s[:len(s)/2], c)
+	// go sum(s[len(s)/2:], c)
+	// x, y := <-c, <-c // receive from c
+	// // note: receiving from a channel is a blocking execution.
+	// fmt.Println(x, y, x+y)
+
+	// c := make(chan int, 10)
+	// go fibonacci(cap(c), c)
+	// for i := range c {
+	// 	fmt.Println(i)
+	// }
+
+	c := make(chan int) // unbuffered channel
+	quit := make(chan int)
+	// anonymous function
+	go func() {
+		for i := 0; i < 10; i++ {
+			fmt.Println(<-c)
+		}
+		quit <- 0
+	}()
+	fibonacci(c, quit)
 }

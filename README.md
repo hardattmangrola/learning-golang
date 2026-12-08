@@ -133,6 +133,25 @@ interfaces has two things:
 1) dynamic type 
 2) dynamic value
 
+Generics let you write code that works across multiple types while preserving compile‑time safety. 
+You define type parameters in square brackets (e.g., [T any]) and restrict them with constraints, which are interfaces describing allowed operations or underlying types
+
+Goroutine is like a lightweight thread managed by go scheduler.
+
+1) Threads are managed by the Operating System, while Goroutines are managed by the Go runtime.
+
+2) Goroutine is much lighter than a thread. One thread takes around 1MB while one goroutine only takes around 2KB.
+
+3) Threads are hard to scale. Running even 1000 threads is very difficult, and your CPU will start to choke. But Goroutines are a lot scalable. One program can even have 100k+ goroutines, and it will take less CPU because the Go runtime schedules and manages goroutines efficiently.
+
+The Communicating Sequential Processes (CSP) model is a key concept in Golang's concurrency design. It allows developers to write independent tasks that communicate over channels, rather than manually managing synchronization with locks
+
+The Go philosophy — “Do not communicate by sharing memory; instead, share memory by communicating” — represents a paradigm shift in how we handle concurrent programming
+
+there are two types of channels:
+1) unbuffered channel
+2) buffered channel (acts like a queue)
+
 following the video: https://youtu.be/tgGNwG_UxFo?si=JkJPsyaxkToXdkFG
 
 credits: https://www.youtube.com/@sriniously
