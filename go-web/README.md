@@ -140,3 +140,124 @@ bookRouter.HandleFunc("/{title}", GetBook)
 
 This is useful when building larger applications with separate modules such as users, books, orders, and products.
 
+## 5. MySQL Database Connectivity
+
+Go uses the standard `database/sql` package to interact with SQL databases. A database-specific driver handles the actual communication.
+
+### Installation & Connection
+
+```bash
+go get github.com/go-sql-driver/mysql
+```
+
+```go
+import (
+    "database/sql"
+    _ "github.com/go-sql-driver/mysql"
+)
+
+db, err := sql.Open("mysql", "username:password@(127.0.0.1:3306)/dbname?parseTime=true")
+if err != nil {
+    log.Fatal(err)
+}
+defer db.Close()
+
+if err := db.Ping(); err != nil {
+    log.Fatal(err)
+}
+```
+
+- `sql.Open()` initializes the database handle; it doesn't necessarily establish a connection immediately.
+- `db.Ping()` verifies database connectivity.
+- `parseTime=true` converts MySQL DATETIME values into Go's `time.Time`.
+- `database/sql` manages a connection pool.
+
+### Creating Tables & Inserting Records
+
+Use `db.Exec()` for SQL statements that don't return rows (CREATE, INSERT, UPDATE, DELETE).
+
+```go
+_, err := db.Exec(`
+    CREATE TABLE users (
+        id INT AUTO_INCREMENT PRIMARY KEY,
+        username TEXT NOT NULL,
+        password TEXT NOT NULL,
+        created_at DATETIME
+    )
+`)
+
+result, err := db.Exec(
+    `INSERT INTO users (username, password, created_at)
+     VALUES (?, ?, ?)`,
+    "johndoe", "secret", time.Now(),
+)
+
+id, err := result.LastInsertId()
+```
+
+- Use `?` placeholders for parameterized queries to prevent SQL injection.
+- `LastInsertId()` retrieves the auto-generated ID.
+
+### Querying Records
+
+**Single record – `QueryRow()`**
+
+```go
+var id int
+var username string
+
+err := db.QueryRow(
+    `SELECT id, username FROM users WHERE id = ?`, 1,
+).Scan(&id, &username)
+
+if err != nil {
+    log.Fatal(err)
+}
+```
+
+**Multiple records – `Query()`**
+
+```go
+rows, err := db.Query(`SELECT id, username FROM users`)
+if err != nil {
+    log.Fatal(err)
+}
+defer rows.Close()
+
+for rows.Next() {
+    var id int
+    var username string
+
+    if err := rows.Scan(&id, &username); err != nil {
+        log.Fatal(err)
+    }
+}
+
+if err := rows.Err(); err != nil {
+    log.Fatal(err)
+}
+```
+
+- `QueryRow()` retrieves a single row; `Scan()` maps columns into variables.
+- `Query()` retrieves multiple rows.
+- `Next()` iterates through results.
+- Always close rows and check `rows.Err()`.
+
+### Deleting Records
+
+```go
+result, err := db.Exec(`DELETE FROM users WHERE id = ?`, 1)
+if err != nil {
+    log.Fatal(err)
+}
+
+affected, err := result.RowsAffected()
+if err != nil {
+    log.Fatal(err)
+}
+
+fmt.Println("Deleted rows:", affected)
+```
+
+- `RowsAffected()` returns the number of modified rows.
+- Always use parameterized queries and appropriate WHERE conditions.
