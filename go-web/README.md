@@ -261,3 +261,70 @@ fmt.Println("Deleted rows:", affected)
 
 - `RowsAffected()` returns the number of modified rows.
 - Always use parameterized queries and appropriate WHERE conditions.
+
+## 6. HTML Templates
+
+Go's `html/template` package dynamically generates HTML pages using Go data structures. It automatically escapes dynamic values to protect against XSS attacks.
+
+### Parsing Templates
+
+```go
+import "html/template"
+
+// Parse template from file
+tmpl, err := template.ParseFiles("layout.html")
+
+// Alternatively, panic on parsing error
+tmpl := template.Must(template.ParseFiles("layout.html"))
+```
+
+- `ParseFiles()` loads and parses HTML template files.
+- `template.Must()` panics if parsing fails.
+
+### Passing Data & Rendering Templates
+
+```go
+data := TodoPageData{
+    PageTitle: "My Todo List",
+    Todos: []Todo{
+        {Title: "Task 1", Done: true},
+        {Title: "Task 2", Done: false},
+    },
+}
+
+err := tmpl.Execute(w, data)
+```
+
+- `Execute()` renders the template using the supplied data.
+- `w` (`http.ResponseWriter`) sends the generated HTML to the browser.
+- The passed Go struct becomes the template's root data (`.`).
+
+### Template Syntax
+
+| Syntax | Purpose |
+|---|---|
+| `{{.}}` | Access root data |
+| `{{.PageTitle}}` | Access struct field |
+| `{{range .Todos}}` | Iterate over a collection |
+| `{{if .Done}}` | Conditional rendering |
+| `{{else}}` | Alternative condition |
+| `{{end}}` | Close control structure |
+| `{{/* comment */}}` | Template comment |
+
+Example (`layout.html`):
+
+```html
+<h1>{{.PageTitle}}</h1>
+
+<ul>
+    {{range .Todos}}
+        {{if .Done}}
+            <li class="done">{{.Title}}</li>
+        {{else}}
+            <li>{{.Title}}</li>
+        {{end}}
+    {{end}}
+</ul>
+```
+
+Reference: [Go Web Examples](https://gowebexamples.com/)
