@@ -365,5 +365,83 @@ http.HandleFunc("/", Chain(Hello, Method("GET"), Logging()))
 3. `Hello()` executes and writes the response.
 4. `Logging()` records the total processing time.
 
+## 8. JSON Handling
 
+Go provides the `encoding/json` package to encode Go structs into JSON and decode JSON into Go structs.
+
+### JSON Struct Tags
+
+```go
+type User struct {
+    Firstname string `json:"firstname"`
+    Lastname  string `json:"lastname"`
+    Age       int    `json:"age"`
+}
+```
+
+- Struct tags map Go fields to JSON keys.
+- `json:"firstname"` maps `Firstname` to the JSON key `firstname`.
+
+### Decoding JSON
+
+Use `json.NewDecoder(r.Body).Decode(&user)` to parse incoming JSON request data into a Go struct.
+
+```go
+var user User
+json.NewDecoder(r.Body).Decode(&user)
+```
+
+### Encoding JSON
+
+Use `json.NewEncoder(w).Encode(data)` to convert a Go value into JSON and write it to the HTTP response.
+
+```go
+json.NewEncoder(w).Encode(user)
+```
+
+**Key takeaway:** `NewDecoder()` reads JSON from an input stream, while `NewEncoder()` writes JSON to an output stream.
+
+---
+
+## 9. Sessions
+
+Sessions maintain user-specific state across multiple HTTP requests. Go's `gorilla/sessions` package provides cookie-based session management.
+
+### Installation
+
+```bash
+go get github.com/gorilla/sessions
+```
+
+### Creating a Session Store
+
+```go
+var (
+    key = []byte("your-secret-key")
+    store = sessions.NewCookieStore(key)
+)
+```
+
+- `NewCookieStore()` creates a cookie-based session store.
+- The secret key signs and protects session cookies. Keep it secure and use a sufficiently strong key.
+
+### Managing Sessions
+
+```go
+session, _ := store.Get(r, "cookie-name")
+
+// Set session value
+session.Values["authenticated"] = true
+
+// Save session
+session.Save(r, w)
+```
+
+### Authentication & Logout
+
+- **Login:** Set `authenticated = true` and save the session.
+- **Protected route:** Check whether the session's `authenticated` value is `true`; otherwise return `403 Forbidden`.
+- **Logout:** Set `authenticated = false` and save the session.
+
+**Key takeaway:** Sessions allow the server to recognize a user's state across requests, making them useful for login authentication and access control.
 Reference: [Go Web Examples](https://gowebexamples.com/)
