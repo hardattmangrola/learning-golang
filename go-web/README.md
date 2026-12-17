@@ -326,5 +326,44 @@ Example (`layout.html`):
     {{end}}
 </ul>
 ```
+## 7. Middleware
+
+Middleware wraps an HTTP handler to execute additional logic before or after the handler. It helps implement reusable features like logging, authentication, request validation, and timing.
+
+### Basic Middleware
+
+A middleware accepts a handler and returns a new handler.
+
+```go
+func logging(f http.HandlerFunc) http.HandlerFunc {
+    return func(w http.ResponseWriter, r *http.Request) {
+        log.Println(r.URL.Path) // Before handler
+        f(w, r)                 // Execute original handler
+    }
+}
+```
+
+### Advanced Middleware & Chaining
+
+Define a middleware type and create reusable middleware functions.
+
+```go
+type Middleware func(http.HandlerFunc) http.HandlerFunc
+```
+
+- `Logging()` measures and logs request processing time using `time.Now()` and `time.Since()`.
+- `Method("GET")` validates the HTTP method and rejects invalid methods.
+- `Chain()` applies multiple middlewares to a handler.
+
+```go
+http.HandleFunc("/", Chain(Hello, Method("GET"), Logging()))
+```
+
+**Execution flow:**
+1. `Method("GET")` checks the request method.
+2. `Logging()` starts the timer.
+3. `Hello()` executes and writes the response.
+4. `Logging()` records the total processing time.
+
 
 Reference: [Go Web Examples](https://gowebexamples.com/)

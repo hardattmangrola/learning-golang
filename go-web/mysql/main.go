@@ -10,7 +10,7 @@ import (
 )
 
 func main() {
-	db, err := sql.Open("mysql", "root:hardatt1907@(127.0.0.1:3306)/trial?parseTime=true")
+	db, err := sql.Open("mysql", "root:root@(127.0.0.1:3306)/trial?parseTime=true")
 
 	if err != nil {
 		log.Fatal(err)
