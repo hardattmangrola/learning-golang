@@ -444,4 +444,97 @@ session.Save(r, w)
 - **Logout:** Set `authenticated = false` and save the session.
 
 **Key takeaway:** Sessions allow the server to recognize a user's state across requests, making them useful for login authentication and access control.
+## 10. WebSockets
+
+WebSockets enable **two-way, real-time communication** between a client and server over a persistent connection, unlike HTTP's request-response model. Go provides WebSocket support through the `gorilla/websocket` package.
+
+### Installation
+
+```bash
+go get github.com/gorilla/websocket
+```
+
+### Upgrading HTTP to WebSocket
+
+```go
+var upgrader = websocket.Upgrader{
+    ReadBufferSize:  1024,
+    WriteBufferSize: 1024,
+}
+```
+
+- `Upgrader` converts an HTTP connection into a WebSocket connection.
+- `ReadBufferSize` and `WriteBufferSize` define buffers used for reading and writing messages.
+
+### Reading & Writing Messages
+
+```go
+conn, err := upgrader.Upgrade(w, r, nil)
+if err != nil {
+    return
+}
+
+for {
+    msgType, msg, err := conn.ReadMessage()
+    if err != nil {
+        return
+    }
+
+    err = conn.WriteMessage(msgType, msg)
+    if err != nil {
+        return
+    }
+}
+```
+
+- `Upgrade()` establishes the WebSocket connection.
+- `ReadMessage()` receives a message from the client.
+- `WriteMessage()` sends a message back to the client.
+- `msgType` preserves the message type (text or binary).
+
+**Key takeaway:** WebSockets are useful for chat applications, live notifications, multiplayer games, and real-time dashboards.
+
+---
+
+## 11. Password Hashing
+
+Password hashing securely stores passwords without saving their original plaintext values. Go supports bcrypt through the `golang.org/x/crypto/bcrypt` package.
+
+### Installation
+
+```bash
+go get golang.org/x/crypto/bcrypt
+```
+
+### Hashing a Password
+
+```go
+hash, err := bcrypt.GenerateFromPassword(
+    []byte(password),
+    bcrypt.DefaultCost,
+)
+```
+
+- `GenerateFromPassword()` generates a salted password hash.
+- `DefaultCost` controls the computational expense of hashing.
+- Bcrypt automatically generates and stores the salt within the hash.
+
+### Verifying a Password
+
+```go
+err := bcrypt.CompareHashAndPassword(
+    []byte(hash),
+    []byte(password),
+)
+
+if err == nil {
+    // Password matches
+}
+```
+
+- `CompareHashAndPassword()` compares the provided password against the stored hash.
+- It returns `nil` if the password matches.
+
+**Key takeaway:** Never store plaintext passwords or use fast general-purpose hashes like MD5/SHA-256 for password storage. Use a password-hashing algorithm like bcrypt or Argon2id.
+
 Reference: [Go Web Examples](https://gowebexamples.com/)
